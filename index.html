@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Portal Kuis CTIT IDB v2 - Bank Soal Lengkap</title>
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-tertiary: #334155;
+      --bg-card: rgba(30, 41, 59, 0.85);
+      --border-color: #475569;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.18);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.18);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.2);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+      --shadow-lg: 0 10px 25px rgba(0,0,0,0.4);
+      --transition: all 0.2s ease;
+      --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #e2e8f0;
+      --bg-card: rgba(255, 255, 255, 0.95);
+      --border-color: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.15);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.15);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.15);
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+      --shadow-lg: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Common SVG Icon Style */
+    svg.icon, .btn svg, .chip svg {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* Header */
+    header {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-icon {
+      background: linear-gradient(135deg, var(--accent), #818cf8);
+      color: white;
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:hover {
+      background: var(--bg-tertiary);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: white;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+      border-color: var(--success);
+    }
+    .btn-success:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+      border-color: var(--danger);
+    }
+    .btn-danger:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+    }
+
+    #openSidebarBtn {
+      display: none;
+    }
+
+    /* Main Container */
+    .app-layout {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.25rem;
+      flex: 1;
+      width: 100%;
+    }
+
+    /* Sidebar / Filters */
+    .sidebar-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      height: fit-content;
+      position: sticky;
+      top: 5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-close-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 90;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .filter-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      font-family: inherit;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    /* Mode Pill Selector */
+    .mode-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.25rem;
+      background: var(--bg-primary);
+      padding: 0.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .mode-btn {
+      padding: 0.5rem 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-align: center;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      touch-action: manipulation;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Question Grid Navigator */
+    .navigator-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.35rem;
+    }
+
+    .nav-filter-chips {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    .chip {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .q-grid-container {
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 0.35rem;
+    }
+
+    .q-badge-btn {
+      height: 38px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      touch-action: manipulation;
+    }
+
+    .q-badge-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .q-badge-btn.current {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .q-badge-btn.answered {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border-color: var(--text-muted);
+    }
+
+    .q-badge-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .q-badge-btn.incorrect {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Custom Amber Indicator Dot instead of emoji */
+    .q-badge-btn.flagged::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--warning);
+      box-shadow: 0 0 4px var(--warning);
+    }
+
+    /* Main Quiz View */
+    .quiz-main {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Top Stats Bar */
+    .top-stats-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stats-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+    }
+
+    .stats-item .value {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .progress-bar-wrap {
+      flex: 1;
+      min-width: 120px;
+      height: 8px;
+      background: var(--bg-primary);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #818cf8);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Question Card */
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      position: relative;
+    }
+
+    .question-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .tags-container {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .tag-category {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .tag-source {
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+
+    .question-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-flag {
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid var(--border-color);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: var(--transition);
+      touch-action: manipulation;
+    }
+
+    .btn-flag:hover {
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    .btn-flag.flagged {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    .question-number {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: stretch;
+      gap: 0.85rem;
+      padding: 0.85rem 1rem;
+      background: var(--bg-primary);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+      min-height: 50px;
+      touch-action: manipulation;
+    }
+
+    .option-card:hover:not(.disabled) {
+      border-color: var(--accent);
+      background: var(--bg-tertiary);
+      transform: translateX(3px);
+    }
+
+    .option-card:active:not(.disabled) {
+      transform: scale(0.985);
+    }
+
+    .option-key {
+      min-width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      align-self: center;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      flex: 1;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      align-self: center;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      line-height: 1.45;
+    }
+
+    /* Option States */
+    .option-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .option-card.selected .option-key {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    .option-card.correct {
+      border-color: var(--success) !important;
+      background: var(--success-soft) !important;
+    }
+    .option-card.correct .option-key {
+      background: var(--success) !important;
+      color: white !important;
+      border-color: var(--success) !important;
+    }
+
+    .option-card.incorrect {
+      border-color: var(--danger) !important;
+      background: var(--danger-soft) !important;
+    }
+    .option-card.incorrect .option-key {
+      background: var(--danger) !important;
+      color: white !important;
+      border-color: var(--danger) !important;
+    }
+
+    .option-card.disabled {
+      cursor: default;
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      margin-top: 0.25rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      display: none;
+      flex-direction: column;
+      gap: 0.5rem;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .explanation-box.visible {
+      display: flex;
+    }
+
+    .explanation-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      word-break: break-word;
+    }
+
+    .explanation-text {
+      font-size: 0.925rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Essay / Flashcard Mode */
+    .essay-box {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .reveal-card {
+      background: var(--bg-primary);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      touch-action: manipulation;
+    }
+
+    .reveal-card:hover, .reveal-card:active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .answer-hidden-hint {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .answer-revealed {
+      display: none;
+      flex-direction: column;
+      gap: 0.75rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .answer-revealed.visible {
+      display: flex;
+    }
+
+    .self-eval-buttons {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .self-eval-buttons .btn {
+      flex: 1;
+      min-height: 44px;
+    }
+
+    /* Footer Controls */
+    .quiz-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    /* Mobile Fixed Bottom Navigation Bar */
+    .mobile-bottom-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 0.65rem 0.85rem calc(0.65rem + env(safe-area-inset-bottom, 0px)) 0.85rem;
+      z-index: 45;
+      box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.35);
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .mobile-bottom-bar .btn {
+      min-height: 44px;
+      font-size: 0.85rem;
+    }
+
+    .btn-m-nav {
+      flex: 0 0 85px;
+    }
+
+    .btn-m-sheet {
+      flex: 1;
+      background: var(--bg-primary);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    /* Results Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      max-width: 650px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      animation: slideUp 0.3s ease;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .score-circle-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.5rem;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent) 0deg, var(--bg-primary) 0deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .score-circle-inner {
+      width: 95px;
+      height: 95px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-percentage {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .score-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .result-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.4rem;
+      text-align: center;
+    }
+
+    .result-box-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .result-box-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .category-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .cat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .cat-row-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+    }
+
+    .cat-bar {
+      height: 6px;
+      background: var(--bg-primary);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .cat-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: var(--radius-full);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: flex-end;
+      margin-top: 0.5rem;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: var(--radius-full);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    .shortcut-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .kbd {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      font-family: monospace;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .app-layout {
+        grid-template-columns: 1fr;
+        padding: 0.85rem;
+        gap: 0.85rem;
+      }
+
+      #openSidebarBtn {
+        display: inline-flex;
+      }
+
+      .sidebar-panel {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(340px, 86vw);
+        height: 100vh;
+        z-index: 100;
+        border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+        box-shadow: 4px 0 25px rgba(0, 0, 0, 0.5);
+        overflow-y: auto;
+        transform: translateX(-105%);
+        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        background: var(--bg-secondary);
+        padding: 1.15rem;
+      }
+
+      .sidebar-panel.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-backdrop.open {
+        display: block;
+      }
+
+      .sidebar-close-bar {
+        display: flex;
+      }
+
+      .q-grid-container {
+        max-height: 40vh;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+      }
+
+      .header-container {
+        padding: 0.5rem 0.85rem;
+      }
+
+      .brand {
+        font-size: 0.95rem;
+        gap: 0.5rem;
+      }
+
+      .brand-icon {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        border-radius: 8px;
+      }
+
+      .brand-icon svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .brand-subtext {
+        display: none !important;
+      }
+
+      .header-actions .btn {
+        padding: 0.4rem 0.65rem;
+        font-size: 0.8rem;
+      }
+
+      #finishExamBtn span.btn-text {
+        display: none;
+      }
+
+      .top-stats-card {
+        padding: 0.6rem 0.85rem;
+        gap: 0.5rem;
+      }
+
+      .stats-item {
+        font-size: 0.8rem;
+      }
+
+      .card {
+        padding: 1.1rem;
+        gap: 1.1rem;
+        border-radius: var(--radius-md);
+      }
+
+      .question-text {
+        font-size: 1.05rem;
+        line-height: 1.5;
+      }
+
+      .option-card {
+        padding: 0.75rem 0.85rem;
+        gap: 0.75rem;
+        min-height: 46px;
+      }
+
+      .option-key {
+        min-width: 28px;
+        height: 28px;
+        font-size: 0.8rem;
+      }
+
+      .option-text {
+        font-size: 0.9rem;
+      }
+
+      .quiz-footer {
+        display: none;
+      }
+
+      .mobile-bottom-bar {
+        display: flex;
+      }
+
+      .modal-card {
+        padding: 1.25rem;
+        gap: 1rem;
+      }
+
+      .modal-actions {
+        flex-direction: column-reverse;
+      }
+
+      .modal-actions .btn {
+        width: 100%;
+        min-height: 44px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .results-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.35rem;
+      }
+      .result-box {
+        padding: 0.5rem 0.2rem;
+      }
+      .result-box-val {
+        font-size: 1.1rem;
+      }
+      .result-box-label {
+        font-size: 0.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Backdrop for Mobile Sidebar Drawer -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="brand" onclick="goToQuestion(0)">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </div>
+        <div>
+          <span>CTIT IDB v2 Quiz</span>
+          <span class="brand-subtext" style="display: block; font-size: 0.75rem; font-weight: 500; color: var(--text-muted);">Bank Soal 7 Kategori &bull; 531 Butir</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Toggle button for mobile sidebar -->
+        <button class="btn btn-icon" id="openSidebarBtn" onclick="toggleSidebar(true)" title="Menu & Navigasi Soal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <!-- Theme toggle button -->
+        <button class="btn btn-icon" id="themeToggleBtn" title="Ganti Tema">
+          <span id="themeIcon"></span>
+        </button>
+        <!-- Finish Exam button -->
+        <button class="btn btn-primary" id="finishExamBtn" onclick="submitExam()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span class="btn-text">Selesai / Skor</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar-panel" id="sidebarPanel">
+      <!-- Mobile Close Bar -->
+      <div class="sidebar-close-bar">
+        <span style="font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 0.45rem;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+            <path d="M9 12h6"></path>
+            <path d="M9 16h6"></path>
+          </svg>
+          Menu & Navigasi Soal
+        </span>
+        <button class="btn btn-icon" onclick="toggleSidebar(false)" style="border: none; width: 32px; height: 32px;" title="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mode Selection -->
+      <div class="filter-group">
+        <span class="filter-label">Mode Pengerjaan</span>
+        <div class="mode-selector">
+          <button class="mode-btn active" id="modePracticeBtn" onclick="setMode('practice')">Latihan</button>
+          <button class="mode-btn" id="modeExamBtn" onclick="setMode('exam')">Ujian</button>
+          <button class="mode-btn" id="modeFlashcardBtn" onclick="setMode('flashcard')">Kartu / Esai</button>
+        </div>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="filter-group">
+        <span class="filter-label">Kategori Materi</span>
+        <select id="categorySelect" onchange="onCategoryChange()">
+          <option value="ALL">Semua Kategori (531 Soal)</option>
+        </select>
+      </div>
+
+      <!-- Source File Filter -->
+      <div class="filter-group">
+        <span class="filter-label">File Dokumen Asal</span>
+        <select id="sourceFileSelect" onchange="onSourceFileChange()">
+          <option value="ALL">Semua File Sumber</option>
+        </select>
+      </div>
+
+      <!-- Search Input -->
+      <div class="filter-group">
+        <span class="filter-label">Cari Kata Kunci</span>
+        <input type="text" id="searchInput" placeholder="Ketik kata kunci soal..." oninput="onSearchChange()">
+      </div>
+
+      <!-- Question Grid Navigator -->
+      <div class="filter-group">
+        <div class="navigator-header">
+          <span class="filter-label">Navigasi Nomor</span>
+          <span id="navStatsText" style="font-size: 0.75rem; color: var(--text-muted);">0 / 0</span>
+        </div>
+        <div class="nav-filter-chips">
+          <span class="chip active" onclick="setGridFilter('all', this)">Semua</span>
+          <span class="chip" onclick="setGridFilter('unanswered', this)">Belum</span>
+          <span class="chip" onclick="setGridFilter('flagged', this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            Ragu
+          </span>
+          <span class="chip" onclick="setGridFilter('wrong', this)">Salah</span>
+        </div>
+        <div class="q-grid-container">
+          <div class="q-grid" id="questionGrid">
+            <!-- Dynamic Grid Buttons -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div style="display: flex; gap: 0.5rem; flex-direction: column;">
+        <button class="btn" onclick="shuffleCurrentQuestions()" style="font-size: 0.8rem; justify-content: flex-start;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+          Acak Urutan Soal
+        </button>
+        <button class="btn" onclick="resetAllProgress()" style="font-size: 0.8rem; justify-content: flex-start; color: var(--danger); border-color: rgba(239, 68, 68, 0.3);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            <line x1="10" y1="11" x2="10" y2="17"></line>
+            <line x1="14" y1="11" x2="14" y2="17"></line>
+          </svg>
+          Reset Semua Jawaban
+        </button>
+      </div>
+    </aside>
+
+    <!-- Quiz Main View -->
+    <section class="quiz-main">
+      <!-- Top Stats Bar -->
+      <div class="top-stats-card">
+        <div class="stats-item">
+          <span style="color: var(--text-muted);">Progres:</span>
+          <span class="value" id="progressText">0 / 0</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+        <div class="stats-item" id="accuracyStatItem">
+          <span style="color: var(--text-muted);">Akurasi:</span>
+          <span class="value" id="accuracyText">0%</span>
+        </div>
+        <div class="stats-item" id="timerItem" style="display: none;">
+          <span style="color: var(--text-muted);">Waktu:</span>
+          <span class="value" id="timerText">00:00</span>
+        </div>
+      </div>
+
+      <!-- Main Question Card -->
+      <div class="card" id="questionCard">
+        <div class="question-header">
+          <div class="tags-container">
+            <span class="question-number" id="qNumberBadge">Soal #1</span>
+            <span class="tag-category" id="qCategoryBadge">Kategori</span>
+            <span class="tag-source" id="qSourceBadge">file.docx</span>
+          </div>
+          <div class="question-actions">
+            <button class="btn-flag" id="flagBtn" onclick="toggleCurrentFlag()">
+              <span id="flagIconWrap"></span>
+              <span id="flagLabel">Ragu-ragu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Text -->
+        <div class="question-text" id="questionText">
+          Memuat data soal...
+        </div>
+
+        <!-- Multiple Choice Options -->
+        <div class="options-list" id="optionsContainer">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Essay / Flashcard Container -->
+        <div class="essay-box" id="essayContainer" style="display: none;">
+          <div class="reveal-card" onclick="toggleRevealEssayAnswer()">
+            <div class="answer-hidden-hint" id="revealPromptText">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span>Klik di sini untuk melihat Kunci Jawaban & Pembahasan</span>
+            </div>
+          </div>
+          <div class="answer-revealed" id="revealedAnswerBox">
+            <div style="font-weight: 700; color: var(--accent); font-size: 0.9rem;">
+              Kunci Jawaban & Pembahasan Resmi:
+            </div>
+            <div style="font-size: 0.95rem; line-height: 1.6;" id="essayAnswerText"></div>
+            <div class="self-eval-buttons">
+              <button class="btn btn-success" onclick="rateEssay(true)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                Paham / Benar
+              </button>
+              <button class="btn btn-danger" onclick="rateEssay(false)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+                Perlu Diulang
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explanation (for MCQ in Practice Mode) -->
+        <div class="explanation-box" id="explanationBox">
+          <div class="explanation-title" id="explanationTitle"></div>
+          <div class="explanation-text" id="explanationText"></div>
+        </div>
+
+        <!-- Footer Navigation (Desktop) -->
+        <div class="quiz-footer">
+          <div class="shortcut-hint">
+            <span>Pintasan:</span>
+            <span><span class="kbd">&larr;</span> Sebelumnya</span>
+            <span><span class="kbd">&rarr;</span> Selanjutnya</span>
+            <span><span class="kbd">A</span> - <span class="kbd">E</span> Pilih Jawaban</span>
+            <span><span class="kbd">F</span> Ragu</span>
+          </div>
+          <div class="nav-buttons">
+            <button class="btn" id="prevBtn" onclick="prevQuestion()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              Sebelumnya
+            </button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">
+              Selanjutnya
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Fixed Bottom Navigation Bar -->
+  <div class="mobile-bottom-bar" id="mobileBottomBar">
+    <button class="btn btn-m-nav" id="mPrevBtn" onclick="prevQuestion()" title="Soal Sebelumnya">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      Prev
+    </button>
+    <button class="btn btn-m-sheet" onclick="toggleSidebar(true)" title="Buka Daftar Nomor Soal">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+      </svg>
+      <span id="mQNumberText">#1 / 531</span>
+    </button>
+    <button class="btn btn-primary btn-m-nav" id="mNextBtn" onclick="nextQuestion()" title="Soal Selanjutnya">
+      Next
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Score / Exam Summary Modal -->
+  <div class="modal-overlay" id="resultsModal">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="font-size: 1.3rem; font-weight: 800;">Ringkasan Hasil Ujian</h2>
+        <button class="btn btn-icon" onclick="closeResultsModal()" style="border: none;" title="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="score-circle-wrap">
+        <div class="score-circle" id="scoreCircle">
+          <div class="score-circle-inner">
+            <div class="score-percentage" id="modalPercentage">0%</div>
+            <div class="score-label">Skor Akhir</div>
+          </div>
+        </div>
+        <div style="font-weight: 700; font-size: 1.05rem; margin-top: 0.35rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 0.4rem;" id="gradeRemark">
+          Luar Biasa!
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="result-box">
+          <div class="result-box-val" style="color: var(--success);" id="modalCorrectCount">0</div>
+          <div class="result-box-label">Jawaban Benar</div>
+        </div>
+        <div class="result-box">
+          <div class="result-box-val" style="color: var(--danger);" id="modalWrongCount">0</div>
+          <div class="result-box-label">Jawaban Salah</div>
+        </div>
+        <div class="result-box">
+          <div class="result-box-val" style="color: var(--text-muted);" id="modalUnansweredCount">0</div>
+          <div class="result-box-label">Belum Dijawab</div>
+        </div>
+      </div>
+
+      <!-- Breakdown by Category -->
+      <div>
+        <h3 style="font-size: 0.9rem; font-weight: 700; margin-bottom: 0.65rem; color: var(--text-muted); text-transform: uppercase;">
+          Statistik Per Kategori
+        </h3>
+        <div class="category-breakdown" id="modalCategoryBreakdown">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn" onclick="reviewWrongQuestions()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          Latihan Soal Salah Saja
+        </button>
+        <button class="btn btn-primary" onclick="closeResultsModal()">
+          Lanjutkan Latihan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Include question data -->
+  <script src="quiz_data.js"></script>
+
+  <script>
+    // Bespoke SVG Icon Library
+    const ICONS = {
+      moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`,
+      sun: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`,
+      starOutline: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
+      starFilled: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
+      checkCircle: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="16 9 10.5 14.5 8 12"></polyline></svg>`,
+      crossCircle: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`,
+      award: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>`
+    };
+
+    // State
+    let allQuestions = [];
+    let filteredQuestions = [];
+    let currentIndex = 0;
+    let currentMode = 'practice'; // 'practice' | 'exam' | 'flashcard'
+    let gridFilter = 'all'; // 'all' | 'unanswered' | 'flagged' | 'wrong'
+    let userAnswers = {}; // { qId: selectedOptionKey or boolean (essay) }
+    let flaggedQuestions = new Set();
+    let isEssayRevealed = false;
+    let timerInterval = null;
+    let secondsElapsed = 0;
+
+    // LocalStorage Keys
+    const LS_ANSWERS_KEY = 'ctit_quiz_answers_v2';
+    const LS_FLAGS_KEY = 'ctit_quiz_flags_v2';
+    const LS_THEME_KEY = 'ctit_quiz_theme_v2';
+    const LS_MODE_KEY = 'ctit_quiz_mode_v2';
+
+    // Helper: Escape HTML
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Initialize App
+    window.addEventListener('DOMContentLoaded', () => {
+      loadTheme();
+      loadStoredData();
+
+      if (window.QUIZ_DATA && Array.isArray(window.QUIZ_DATA)) {
+        allQuestions = window.QUIZ_DATA;
+        initApp();
+      } else {
+        fetch('questions.json')
+          .then(res => res.json())
+          .then(data => {
+            allQuestions = data;
+            initApp();
+          })
+          .catch(err => {
+            document.getElementById('questionText').innerHTML =
+              '<span style="color:var(--danger)">Gagal memuat bank soal. Pastikan file questions.json atau quiz_data.js tersedia di direktori yang sama!</span>';
+          });
+      }
+    });
+
+    function initApp() {
+      populateCategoryFilter();
+      populateSourceFileFilter();
+      applyFilters();
+      setupKeyboardNavigation();
+      startTimer();
+    }
+
+    function loadStoredData() {
+      try {
+        const storedAns = localStorage.getItem(LS_ANSWERS_KEY);
+        if (storedAns) userAnswers = JSON.parse(storedAns);
+
+        const storedFlags = localStorage.getItem(LS_FLAGS_KEY);
+        if (storedFlags) flaggedQuestions = new Set(JSON.parse(storedFlags));
+
+        const storedMode = localStorage.getItem(LS_MODE_KEY);
+        if (storedMode) currentMode = storedMode;
+      } catch (e) {
+        console.warn('LocalStorage error:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(LS_ANSWERS_KEY, JSON.stringify(userAnswers));
+        localStorage.setItem(LS_FLAGS_KEY, JSON.stringify(Array.from(flaggedQuestions)));
+        localStorage.setItem(LS_MODE_KEY, currentMode);
+      } catch (e) {
+        console.warn('LocalStorage save error:', e);
+      }
+    }
+
+    // Sidebar Drawer Toggle for Mobile
+    function toggleSidebar(open) {
+      const panel = document.getElementById('sidebarPanel');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (open) {
+        panel.classList.add('open');
+        backdrop.classList.add('open');
+        document.body.style.overflow = window.innerWidth <= 1024 ? 'hidden' : '';
+      } else {
+        panel.classList.remove('open');
+        backdrop.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Theme Toggle
+    function loadTheme() {
+      const savedTheme = localStorage.getItem(LS_THEME_KEY) || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      updateThemeIcon(savedTheme);
+    }
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem(LS_THEME_KEY, newTheme);
+      updateThemeIcon(newTheme);
+    });
+
+    function updateThemeIcon(theme) {
+      document.getElementById('themeIcon').innerHTML = theme === 'dark' ? ICONS.moon : ICONS.sun;
+    }
+
+    // Mode Selector
+    function setMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+      if (mode === 'practice') document.getElementById('modePracticeBtn').classList.add('active');
+      else if (mode === 'exam') document.getElementById('modeExamBtn').classList.add('active');
+      else if (mode === 'flashcard') document.getElementById('modeFlashcardBtn').classList.add('active');
+
+      const timerEl = document.getElementById('timerItem');
+      if (mode === 'exam') {
+        timerEl.style.display = 'flex';
+      } else {
+        timerEl.style.display = 'none';
+      }
+
+      saveState();
+      renderCurrentQuestion();
+      renderQuestionGrid();
+      updateTopStats();
+    }
+
+    // Timer
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+        const secs = String(secondsElapsed % 60).padStart(2, '0');
+        document.getElementById('timerText').textContent = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    // Filters
+    function populateCategoryFilter() {
+      const select = document.getElementById('categorySelect');
+      const categories = [...new Set(allQuestions.map(q => q.category))].sort();
+      categories.forEach(cat => {
+        const count = allQuestions.filter(q => q.category === cat).length;
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = `${cat} (${count})`;
+        select.appendChild(opt);
+      });
+    }
+
+    function populateSourceFileFilter() {
+      const select = document.getElementById('sourceFileSelect');
+      select.innerHTML = '<option value="ALL">Semua File Sumber</option>';
+      const cat = document.getElementById('categorySelect').value;
+      const relevant = cat === 'ALL' ? allQuestions : allQuestions.filter(q => q.category === cat);
+      const files = [...new Set(relevant.map(q => q.source_file))].sort();
+      files.forEach(f => {
+        const count = relevant.filter(q => q.source_file === f).length;
+        const opt = document.createElement('option');
+        opt.value = f;
+        opt.textContent = `${f} (${count})`;
+        select.appendChild(opt);
+      });
+    }
+
+    function onCategoryChange() {
+      populateSourceFileFilter();
+      applyFilters();
+    }
+
+    function onSourceFileChange() {
+      applyFilters();
+    }
+
+    function onSearchChange() {
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const cat = document.getElementById('categorySelect').value;
+      const src = document.getElementById('sourceFileSelect').value;
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      filteredQuestions = allQuestions.filter(q => {
+        if (cat !== 'ALL' && q.category !== cat) return false;
+        if (src !== 'ALL' && q.source_file !== src) return false;
+        if (currentMode === 'flashcard' && q.type !== 'essay') return false;
+        if (query) {
+          const matchQ = q.question.toLowerCase().includes(query);
+          const matchAns = (q.answer || '').toLowerCase().includes(query);
+          const matchOpt = (q.options || []).some(o => o.text.toLowerCase().includes(query));
+          if (!matchQ && !matchAns && !matchOpt) return false;
+        }
+        return true;
+      });
+
+      currentIndex = 0;
+      renderCurrentQuestion();
+      renderQuestionGrid();
+      updateTopStats();
+    }
+
+    // Shuffle
+    function shuffleCurrentQuestions() {
+      for (let i = filteredQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+      currentIndex = 0;
+      renderCurrentQuestion();
+      renderQuestionGrid();
+    }
+
+    // Question Rendering
+    function renderCurrentQuestion() {
+      const qCard = document.getElementById('questionCard');
+      const essayContainer = document.getElementById('essayContainer');
+      const optionsContainer = document.getElementById('optionsContainer');
+      const explanationBox = document.getElementById('explanationBox');
+
+      if (filteredQuestions.length === 0) {
+        document.getElementById('qNumberBadge').textContent = 'Tidak Ada Soal';
+        document.getElementById('mQNumberText').textContent = '0 / 0';
+        document.getElementById('qCategoryBadge').textContent = '-';
+        document.getElementById('qSourceBadge').textContent = '-';
+        document.getElementById('questionText').textContent = 'Tidak ada soal yang sesuai dengan filter yang dipilih.';
+        optionsContainer.innerHTML = '';
+        essayContainer.style.display = 'none';
+        explanationBox.classList.remove('visible');
+        return;
+      }
+
+      const q = filteredQuestions[currentIndex];
+      const qId = q.id;
+
+      // Update Badges & Header
+      const numLabel = `Soal #${currentIndex + 1} dari ${filteredQuestions.length}`;
+      document.getElementById('qNumberBadge').textContent = numLabel;
+      document.getElementById('mQNumberText').textContent = `#${currentIndex + 1} / ${filteredQuestions.length}`;
+      document.getElementById('qCategoryBadge').textContent = q.category;
+      document.getElementById('qSourceBadge').textContent = q.source_file;
+
+      // Flag state with custom SVG star
+      const flagBtn = document.getElementById('flagBtn');
+      const flagIconWrap = document.getElementById('flagIconWrap');
+      const flagLabel = document.getElementById('flagLabel');
+      if (flaggedQuestions.has(qId)) {
+        flagBtn.classList.add('flagged');
+        flagIconWrap.innerHTML = ICONS.starFilled;
+        flagLabel.textContent = 'Ditandai';
+      } else {
+        flagBtn.classList.remove('flagged');
+        flagIconWrap.innerHTML = ICONS.starOutline;
+        flagLabel.textContent = 'Ragu-ragu';
+      }
+
+      // Question Text
+      document.getElementById('questionText').textContent = q.question;
+
+      // Handle Essay vs MCQ
+      if (q.type === 'essay') {
+        optionsContainer.innerHTML = '';
+        essayContainer.style.display = 'flex';
+        explanationBox.classList.remove('visible');
+
+        isEssayRevealed = false;
+        document.getElementById('revealedAnswerBox').classList.remove('visible');
+        document.getElementById('essayAnswerText').textContent = q.answer;
+      } else {
+        essayContainer.style.display = 'none';
+        renderMCQOptions(q);
+      }
+
+      // Update Prev / Next button states (both desktop and mobile)
+      const isFirst = currentIndex === 0;
+      const isLast = currentIndex === filteredQuestions.length - 1;
+      document.getElementById('prevBtn').disabled = isFirst;
+      document.getElementById('nextBtn').disabled = isLast;
+      document.getElementById('mPrevBtn').disabled = isFirst;
+      document.getElementById('mNextBtn').disabled = isLast;
+
+      updateTopStats();
+    }
+
+    function renderMCQOptions(q) {
+      const container = document.getElementById('optionsContainer');
+      const explanationBox = document.getElementById('explanationBox');
+      container.innerHTML = '';
+
+      const userAnswer = userAnswers[q.id];
+      const isAnswered = userAnswer !== undefined;
+
+      q.options.forEach(opt => {
+        const card = document.createElement('div');
+        card.className = 'option-card';
+
+        const isUserChoice = userAnswer === opt.key;
+        const isCorrectChoice = opt.key === q.answer;
+
+        if (currentMode === 'practice') {
+          if (isAnswered) {
+            card.classList.add('disabled');
+            if (isCorrectChoice) card.classList.add('correct');
+            else if (isUserChoice) card.classList.add('incorrect');
+          }
+        } else if (currentMode === 'exam') {
+          if (isUserChoice) card.classList.add('selected');
+        }
+
+        card.innerHTML = `
+          <div class="option-key">${opt.key}</div>
+          <div class="option-text">${escapeHTML(opt.text)}</div>
+        `;
+
+        card.onclick = () => {
+          if (currentMode === 'practice' && isAnswered) return;
+          selectOption(q.id, opt.key);
+        };
+
+        container.appendChild(card);
+      });
+
+      // Show explanation in practice mode if answered
+      if (currentMode === 'practice' && isAnswered) {
+        explanationBox.classList.add('visible');
+        const isCorrect = userAnswer === q.answer;
+        const expTitle = document.getElementById('explanationTitle');
+        const expText = document.getElementById('explanationText');
+
+        if (isCorrect) {
+          expTitle.innerHTML = `
+            ${ICONS.checkCircle}
+            <span style="color:var(--success)">Jawaban Kamu Benar! (${q.answer})</span>
+          `;
+        } else {
+          expTitle.innerHTML = `
+            ${ICONS.crossCircle}
+            <span style="color:var(--danger)">Jawaban Kamu Salah (Pilihanmu: ${userAnswer}, Kunci: ${q.answer})</span>
+          `;
+        }
+
+        let desc = q.explanation;
+        if (!desc) {
+          const correctOpt = q.options.find(o => o.key === q.answer);
+          desc = correctOpt ? `Kunci jawaban yang tepat adalah opsi ${q.answer}: "${correctOpt.text}".` : `Kunci jawaban resmi: ${q.answer}.`;
+        }
+        expText.textContent = desc;
+      } else {
+        explanationBox.classList.remove('visible');
+      }
+    }
+
+    function selectOption(qId, key) {
+      userAnswers[qId] = key;
+      saveState();
+      renderCurrentQuestion();
+      renderQuestionGrid();
+      updateTopStats();
+    }
+
+    // Essay Toggle
+    function toggleRevealEssayAnswer() {
+      const box = document.getElementById('revealedAnswerBox');
+      isEssayRevealed = !isEssayRevealed;
+      if (isEssayRevealed) {
+        box.classList.add('visible');
+      } else {
+        box.classList.remove('visible');
+      }
+    }
+
+    function rateEssay(isUnderstood) {
+      const q = filteredQuestions[currentIndex];
+      userAnswers[q.id] = isUnderstood ? 'CORRECT' : 'WRONG';
+      saveState();
+      renderQuestionGrid();
+      updateTopStats();
+      if (currentIndex < filteredQuestions.length - 1) {
+        nextQuestion();
+      }
+    }
+
+    // Question Navigation
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderCurrentQuestion();
+        renderQuestionGrid();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderCurrentQuestion();
+        renderQuestionGrid();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function goToQuestion(idx) {
+      if (idx >= 0 && idx < filteredQuestions.length) {
+        currentIndex = idx;
+        renderCurrentQuestion();
+        renderQuestionGrid();
+        if (window.innerWidth <= 1024) {
+          toggleSidebar(false);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function toggleCurrentFlag() {
+      if (filteredQuestions.length === 0) return;
+      const qId = filteredQuestions[currentIndex].id;
+      if (flaggedQuestions.has(qId)) {
+        flaggedQuestions.delete(qId);
+      } else {
+        flaggedQuestions.add(qId);
+      }
+      saveState();
+      renderCurrentQuestion();
+      renderQuestionGrid();
+    }
+
+    // Grid Navigator
+    function setGridFilter(filter, el) {
+      gridFilter = filter;
+      document.querySelectorAll('.nav-filter-chips .chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      renderQuestionGrid();
+    }
+
+    function renderQuestionGrid() {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+
+      let answeredCount = 0;
+
+      filteredQuestions.forEach((q, idx) => {
+        const qId = q.id;
+        const ans = userAnswers[qId];
+        const isAns = ans !== undefined;
+        const isFlag = flaggedQuestions.has(qId);
+
+        let isCorrect = false;
+        let isWrong = false;
+        if (q.type === 'mcq' && isAns) {
+          if (ans === q.answer) isCorrect = true;
+          else isWrong = true;
+        } else if (q.type === 'essay' && isAns) {
+          if (ans === 'CORRECT') isCorrect = true;
+          else if (ans === 'WRONG') isWrong = true;
+        }
+
+        if (isAns) answeredCount++;
+
+        if (gridFilter === 'unanswered' && isAns) return;
+        if (gridFilter === 'flagged' && !isFlag) return;
+        if (gridFilter === 'wrong' && !isWrong) return;
+
+        const btn = document.createElement('button');
+        btn.className = 'q-badge-btn';
+        btn.textContent = idx + 1;
+
+        if (idx === currentIndex) btn.classList.add('current');
+        if (isFlag) btn.classList.add('flagged');
+
+        if (currentMode === 'practice') {
+          if (isCorrect) btn.classList.add('correct');
+          else if (isWrong) btn.classList.add('incorrect');
+        } else {
+          if (isAns) btn.classList.add('answered');
+        }
+
+        btn.onclick = () => goToQuestion(idx);
+        grid.appendChild(btn);
+      });
+
+      document.getElementById('navStatsText').textContent = `${answeredCount} / ${filteredQuestions.length}`;
+    }
+
+    // Top Stats Bar
+    function updateTopStats() {
+      const total = filteredQuestions.length;
+      let answered = 0;
+      let correct = 0;
+
+      filteredQuestions.forEach(q => {
+        const a = userAnswers[q.id];
+        if (a !== undefined) {
+          answered++;
+          if (q.type === 'mcq' && a === q.answer) correct++;
+          if (q.type === 'essay' && a === 'CORRECT') correct++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      const acc = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+      document.getElementById('progressText').textContent = `${answered} / ${total} (${pct}%)`;
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+      document.getElementById('accuracyText').textContent = `${acc}%`;
+    }
+
+    // Keyboard Shortcuts
+    function setupKeyboardNavigation() {
+      window.addEventListener('keydown', (e) => {
+        if (['input', 'textarea', 'select'].includes(document.activeElement.tagName.toLowerCase())) {
+          return;
+        }
+
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevQuestion();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          nextQuestion();
+        } else if (['a', 'b', 'c', 'd', 'e'].includes(e.key.toLowerCase())) {
+          const key = e.key.toUpperCase();
+          const q = filteredQuestions[currentIndex];
+          if (q && q.type === 'mcq') {
+            const hasOpt = q.options.some(o => o.key === key);
+            if (hasOpt) selectOption(q.id, key);
+          }
+        } else if (e.key.toLowerCase() === 'f') {
+          toggleCurrentFlag();
+        } else if (e.key === ' ' && filteredQuestions[currentIndex]?.type === 'essay') {
+          e.preventDefault();
+          toggleRevealEssayAnswer();
+        }
+      });
+    }
+
+    // Submit Exam / Show Results Modal
+    function submitExam() {
+      const total = filteredQuestions.length;
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+
+      const catStats = {};
+
+      filteredQuestions.forEach(q => {
+        const a = userAnswers[q.id];
+        const cat = q.category;
+        if (!catStats[cat]) catStats[cat] = { total: 0, correct: 0 };
+        catStats[cat].total++;
+
+        if (a === undefined) {
+          unanswered++;
+        } else {
+          let isC = false;
+          if (q.type === 'mcq' && a === q.answer) isC = true;
+          if (q.type === 'essay' && a === 'CORRECT') isC = true;
+
+          if (isC) {
+            correct++;
+            catStats[cat].correct++;
+          } else {
+            wrong++;
+          }
+        }
+      });
+
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById('modalPercentage').textContent = `${pct}%`;
+      document.getElementById('modalCorrectCount').textContent = correct;
+      document.getElementById('modalWrongCount').textContent = wrong;
+      document.getElementById('modalUnansweredCount').textContent = unanswered;
+
+      let remark = 'Tetap Semangat & Terus Latihan!';
+      if (pct >= 85) remark = 'Luar Biasa! Pemahaman Sangat Baik';
+      else if (pct >= 70) remark = 'Bagus Sekali! Menguasai Materi';
+      else if (pct >= 55) remark = 'Cukup Baik, Perbanyak Latihan Soal';
+      document.getElementById('gradeRemark').innerHTML = `${ICONS.award} <span>${remark}</span>`;
+
+      const deg = Math.round((pct / 100) * 360);
+      document.getElementById('scoreCircle').style.background = `conic-gradient(var(--accent) ${deg}deg, var(--bg-primary) ${deg}deg)`;
+
+      const breakdownEl = document.getElementById('modalCategoryBreakdown');
+      breakdownEl.innerHTML = '';
+      Object.keys(catStats).sort().forEach(c => {
+        const s = catStats[c];
+        const cPct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+
+        const row = document.createElement('div');
+        row.className = 'cat-row';
+        row.innerHTML = `
+          <div class="cat-row-info">
+            <span>${c}</span>
+            <span><strong>${s.correct}/${s.total}</strong> (${cPct}%)</span>
+          </div>
+          <div class="cat-bar">
+            <div class="cat-bar-fill" style="width: ${cPct}%"></div>
+          </div>
+        `;
+        breakdownEl.appendChild(row);
+      });
+
+      document.getElementById('resultsModal').classList.add('open');
+    }
+
+    function closeResultsModal() {
+      document.getElementById('resultsModal').classList.remove('open');
+    }
+
+    function reviewWrongQuestions() {
+      closeResultsModal();
+      setMode('practice');
+      setGridFilter('wrong', document.querySelectorAll('.nav-filter-chips .chip')[3]);
+    }
+
+    function resetAllProgress() {
+      if (confirm('Yakin ingin mereset semua jawaban dan riwayat pengerjaan?')) {
+        userAnswers = {};
+        flaggedQuestions.clear();
+        saveState();
+        renderCurrentQuestion();
+        renderQuestionGrid();
+        updateTopStats();
+      }
+    }
+  </script>
+</body>
+</html>
