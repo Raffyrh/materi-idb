@@ -1,12 +1,10 @@
 # CTIT IDB v2 - Portal Kuis & Bank Soal Interaktif
 
-Aplikasi web portal latihan kuis dan bank soal interaktif berbasis web statis (HTML, CSS modern, Vanilla JavaScript) tanpa dependensi eksternal. Dirancang ringan, responsif untuk perangkat mobile maupun desktop, serta siap langsung di-deploy ke Vercel dan di-push ke GitHub.
+Aplikasi web portal latihan kuis dan bank soal interaktif berbasis web statis (HTML, CSS modern, Vanilla JavaScript) tanpa dependensi eksternal. Dirancang ringan, responsif untuk perangkat mobile maupun desktop.
 
 ---
 
 ## Ringkasan Bank Soal (Total: 531 Soal)
-
-Bank soal diekstrak dan dikurasi dari seluruh materi dokumen (`.docx`) yang tersedia di workspace:
 
 | Kategori Materi | Jumlah Soal | Dokumen Sumber |
 | :--- | :---: | :--- |
@@ -59,57 +57,3 @@ Bank soal diekstrak dan dikurasi dari seluruh materi dokumen (`.docx`) yang ters
 ```
 
 ---
-
-## Panduan Deploy ke Vercel
-
-Aplikasi ini bersifat murni statis (*Zero Build Configuration*), sehingga proses deploy ke Vercel sangat cepat dan mudah.
-
-### Cara 1: Deploy Otomatis via GitHub (Direkomendasikan)
-
-1. Push repository ini ke GitHub kamu:
-   ```bash
-   git add .
-   git commit -m "feat: initial commit quiz portal"
-   git remote add origin https://github.com/<username-kamu>/<nama-repo>.git
-   git branch -M main
-   git push -u origin main
-   ```
-2. Buka [Vercel Dashboard](https://vercel.com/dashboard) dan klik **Add New...** > **Project**.
-3. Pilih repository GitHub yang baru saja kamu buat.
-4. Pada bagian **Framework Preset**, biarkan sebagai **Other** (Vercel otomatis mendeteksi `index.html` dan file konfigurasi `vercel.json`).
-5. Klik tombol **Deploy**. Aplikasi kuis kamu langsung aktif dengan domain gratis Vercel (`https://nama-project.vercel.app`).
-
-### Cara 2: Deploy Cepat via Vercel CLI
-
-Jika sudah menginstal Vercel CLI di komputer:
-```bash
-npm i -g vercel
-vercel
-```
-Ikuti instruksi di terminal (tekan Enter untuk pilihan default). Untuk deploy ke production:
-```bash
-vercel --prod
-```
-
----
-
-## Menjalankan Secara Lokal
-
-Kamu tidak wajib menginstal server lokal:
-- Cukup klik dua kali (*double click*) file `index.html` di komputer kamu untuk langsung membukanya di browser.
-
-Jika ingin menjalankan menggunakan HTTP server lokal:
-```bash
-# Menggunakan Python
-python -m http.server 3000
-
-# Atau menggunakan Node.js (npx serve)
-npx serve .
-```
-Buka browser di `http://localhost:3000`.
-
----
-
-## Lisensi & Hak Cipta
-Materi soal dan modul disusun untuk keperluan latihan dan pengayaan materi CTIT IDB.
-
